@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body data-weather="clear">
+    <header class="header">
+        <div class="header-content">
+            <h1 class="app-title">Weather</h1>
+            <div class="header-controls">
+                <button id="theme-toggle" class="btn btn-icon" aria-label="Toggle theme">
+                    <span class="theme-icon">🌙</span>
+                </button>
+                <button id="unit-toggle" class="btn btn-icon" aria-label="Toggle temperature unit">
+                    <span class="unit-icon">°C</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="search-section">
+            <form id="weather-search" class="search-form" role="search">
+                <div class="search-container">
+                    <input 
+                        type="text" 
+                        id="search-input" 
+                        class="search-input" 
+                        placeholder="Search city..." 
+                        autocomplete="off"
+                        aria-label="Search for weather by city"
+                    >
+                    <button type="submit" class="search-btn" aria-label="Search weather">
+                        <span class="search-icon">🔍</span>
+                    </button>
+                </div>
+                <div id="search-suggestions" class="search-suggestions" role="listbox"></div>
+            </form>
+        </section>
+
+        <section class="current-weather" aria-label="Current weather">
+            <div id="current-weather-content" class="current-weather-content">
+                <div class="loading" id="current-loading">
+                    <div class="spinner"></div>
+                    <p>Loading...</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="location-map" aria-label="Weather location map">
+            <h2 class="section-title">Location</h2>
+            <div id="map" style="height: 200px; border-radius: 12px; margin: 1rem 0;"></div>
+        </section>
+
+        <section class="hourly-forecast" aria-label="Hourly weather forecast">
+            <h2 class="section-title">Today</h2>
+            <div id="hourly-content" class="hourly-content">
+                <div class="loading" id="hourly-loading">
+                    <div class="spinner"></div>
+                    <p>Loading...</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="forecast-section" aria-label="5-day weather forecast">
+            <h2 class="section-title">5-Day Forecast</h2>
+            <div id="forecast-content" class="forecast-content">
+                <div class="loading" id="forecast-loading">
+                    <div class="spinner"></div>
+                    <p>Loading...</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-content">
+            <button class="modal-close" aria-label="Close modal">×</button>
+            <h2 id="modal-title">Weather Details</h2>
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="scripts/main.js"></script>
+</body>
+</html>
